@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f1320 0%, #161f4e 100%);
+  color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent;
+  pointer-events: none;
+  animation: meteorRain 10s linear infinite;
+  background-image:
+    radial-gradient(2px 2px at 5% 10%, rgba(166,176,255,0.9), transparent),
+    radial-gradient(2px 2px at 10% 40%, rgba(130,150,255,0.9), transparent),
+    radial-gradient(2px 2px at 15% 70%, rgba(170,160,255,0.9), transparent),
+    radial-gradient(2px 2px at 20% 30%, rgba(120,140,255,0.9), transparent),
+    radial-gradient(2px 2px at 25% 60%, rgba(140,150,255,0.9), transparent),
+    radial-gradient(2px 2px at 30% 20%, rgba(160,180,255,0.9), transparent),
+    radial-gradient(2px 2px at 35% 50%, rgba(170,180,255,0.9), transparent),
+    radial-gradient(2px 2px at 40% 80%, rgba(130,150,255,0.9), transparent),
+    radial-gradient(2px 2px at 45% 15%, rgba(180,190,255,0.9), transparent),
+    radial-gradient(2px 2px at 50% 55%, rgba(150,160,255,0.9), transparent),
+    radial-gradient(2px 2px at 55% 75%, rgba(140,160,255,0.9), transparent),
+    radial-gradient(2px 2px at 60% 25%, rgba(150,170,255,0.9), transparent),
+    radial-gradient(2px 2px at 65% 65%, rgba(160,180,255,0.9), transparent),
+    radial-gradient(2px 2px at 70% 10%, rgba(130,150,255,0.9), transparent),
+    radial-gradient(2px 2px at 75% 45%, rgba(170,180,255,0.9), transparent),
+    radial-gradient(2px 2px at 80% 75%, rgba(150,160,255,0.9), transparent),
+    radial-gradient(2px 2px at 85% 25%, rgba(130,150,255,0.9), transparent),
+    radial-gradient(2px 2px at 90% 55%, rgba(170,180,255,0.9), transparent),
+    radial-gradient(2px 2px at 95% 15%, rgba(160,180,255,0.9), transparent);
+}
+
+.meteor {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(180deg, white, rgba(255,255,255,0));
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px white);
+  opacity: 0.7;
+  animation: meteorRain 2s linear infinite;
+}
+
+@keyframes meteorRain {
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(400px, 800px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.meteor:nth-child(1)  { top: 10%; left: 5%; animation-delay: 0s; }
+.meteor:nth-child(2)  { top: 20%; left: 15%; animation-delay: 0.3s; }
+.meteor:nth-child(3)  { top: 5%; left: 40%; animation-delay: 0.8s; }
+.meteor:nth-child(4)  { top: 30%; left: 60%; animation-delay: 1.2s; }
+.meteor:nth-child(5)  { top: 25%; left: 80%; animation-delay: 1.5s; }
+.meteor:nth-child(6)  { top: 40%; left: 10%; animation-delay: 1.8s; }
+.meteor:nth-child(7)  { top: 50%; left: 35%; animation-delay: 2.1s; }
+.meteor:nth-child(8)  { top: 15%; left: 70%; animation-delay: 2.4s; }
+.meteor:nth-child(9)  { top: 45%; left: 85%; animation-delay: 2.8s; }
+.meteor:nth-child(10) { top: 60%; left: 20%; animation-delay: 3.2s; }
+.meteor:nth-child(11) { top: 70%; left: 55%; animation-delay: 3.6s; }
+.meteor:nth-child(12) { top: 80%; left: 75%; animation-delay: 4s; }
+.meteor:nth-child(13) { top: 10%; left: 90%; animation-delay: 4.4s; }
+.meteor:nth-child(14) { top: 5%; left: 25%; animation-delay: 4.8s; }
+.meteor:nth-child(15) { top: 50%; left: 45%; animation-delay: 5.2s; }
+
+
+.container {
+  position: relative;
+  z-index: 1;
+  background: rgba(20, 25, 50, 0.9);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  box-shadow: 0 0 35px rgba(35, 37, 196, 0.4);
+}
+
+h1 {
+  margin-bottom: 1rem;
+  color: #a5b4fc;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"], input[type="date"] {
+  background: #1f2435;
+  color: #fff;
+  border: 1px solid #2e3450;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+}
+
+form button {
+  border: none;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #3041d9, #2a2dc2);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+  gap: 10px;
+}
+
+#filter, #delete-all {
+  flex: 1;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+#filter {
+  background: linear-gradient(135deg, #3b82f6, #22d3ee);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+}
+
+#filter::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 10%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease;
+}
+
+#filter:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(59,130,246,0.6);
+}
+
+#filter:hover::before {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+#delete-all {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+}
+
+#delete-all::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 10%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease;
+}
+
+#delete-all:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(124,58,237,0.6);
+}
+
+#delete-all:hover::before {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1f2435;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: #2b3148;
+  color: #a5b4fc;
+  padding: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #2e3450;
+}
+
+td:last-child {
+  text-align: center;
+}
+
+tbody tr:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+td[colspan="4"] {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    padding: 1.2rem;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List revou project</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Todo List</h1>
+
+    <form id="todo-form" aria-label="Add new task">
+      <div class="form-group">
+        <label for="task-input" class="visually-hidden">Task</label>
+        <input
+          type="text"
+          id="task-input"
+          name="task"
+          placeholder="Add a note..."
+          title="Enter your task"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="date-input" class="visually-hidden">Due Date</label>
+        <input
+          type="date"
+          id="date-input"
+          name="date"
+          title="Select a due date"
+          required
+        />
+      </div>
+
+      <button type="submit" aria-label="Add task">+</button>
+    </form>
+
+    <div class="buttons">
+      <button id="filter" aria-label="Filter tasks">FILTER</button>
+      <button id="delete-all" aria-label="Delete all tasks">DELETE ALL</button>
+    </div>
+
+    <table id="todo-table" aria-label="Todo list table">
+      <thead>
+        <tr>
+          <th scope="col">TASK</th>
+          <th scope="col">DUE DATE</th>
+          <th scope="col">STATUS</th>
+          <th scope="col">ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody id="todo-body">
+        <tr><td colspan="4">No task found</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
